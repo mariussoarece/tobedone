@@ -12,6 +12,7 @@ struct SettingsView: View {
     @Environment(\.modelContext) private var modelContext
     @AppStorage("selectedTheme") private var selectedTheme: String = "Default"
     @AppStorage("selectedCurrency") private var selectedCurrency: String = "USD"
+    @AppStorage(GroceryName.key) private var groceryName: String = GroceryName.defaultName
     @AppStorage(ReminderScheduler.hourKey) private var reminderHour: Int = ReminderScheduler.defaultHour
     @AppStorage(ReminderScheduler.minuteKey) private var reminderMinute: Int = ReminderScheduler.defaultMinute
     @AppStorage(ReminderScheduler.summaryEnabledKey) private var dailySummaryEnabled = true
@@ -48,6 +49,16 @@ struct SettingsView: View {
                             Text("Dark").tag("Dark")
                         }
                         .pickerStyle(SegmentedPickerStyle())
+                    }
+                    // Rename Grocery (e.g. "Market", "Pharmacy", "Cumpărături")
+                    Section {
+                        TextField(GroceryName.defaultName, text: $groceryName)
+                            .textInputAutocapitalization(.words)
+                            .submitLabel(.done)
+                    } header: {
+                        Text("Grocery name")
+                    } footer: {
+                        Text("Shown on Home and as the title of the list. Leave it empty to use \"\(GroceryName.defaultName)\".")
                     }
                     Section(header: Text("Currency")) {
                         Picker("Currency", selection: $selectedCurrency) {
@@ -155,5 +166,19 @@ struct SettingsView: View {
             .navigationBarTitleDisplayMode(.inline) // optional
             .navigationTitle("")
         }
+    }
+}
+
+// MARK: - Grocery name
+
+/// The name of the Grocery section, which you can change in Settings.
+enum GroceryName {
+    static let key = "groceryName"
+    static let defaultName = "Grocery"
+
+    /// The saved name, or "Grocery" when it was left empty
+    static func display(_ saved: String) -> String {
+        let trimmed = saved.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? defaultName : trimmed
     }
 }

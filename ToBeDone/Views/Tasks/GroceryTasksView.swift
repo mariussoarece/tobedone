@@ -11,13 +11,16 @@ struct GroceryTasksView: View {
     @Environment(\.modelContext) private var modelContext
 
     @State private var newItemName: String = ""
+    /// The name you gave Grocery in Settings
+    @AppStorage(GroceryName.key) private var groceryName: String = GroceryName.defaultName
+    private var name: String { GroceryName.display(groceryName) }
     @State private var editingItem: GroceryItemModel?
 
     var body: some View {
         Group {
             VStack(alignment: .leading, spacing: 16) {
                             // ✅ Custom large title — not next to the back button
-                            Text("Grocery List")
+                            Text(name)
                                 .font(.largeTitle)
                                 .fontWeight(.bold)
                                 .foregroundColor(.yellow)
@@ -26,7 +29,7 @@ struct GroceryTasksView: View {
             // Plain Form (no KeyboardDismissWrapper), so Edit windows and the list update normally
                 Form {
                     // 🔹 Add New Grocery Item
-                    Section(header: Text("Add Grocery Item")) {
+                    Section(header: Text("Add Item to \(name)")) {
                         TextField("Item Name", text: $newItemName)
                             .submitLabel(.done)
                             .onSubmit {
@@ -47,7 +50,7 @@ struct GroceryTasksView: View {
                     }
 
                     // 🔸 Grocery Items Not Bought Yet
-                    Section(header: Text("Grocery List – tap when bought, hold to edit")) {
+                    Section(header: Text("\(name) – tap when bought, hold to edit")) {
                         ForEach(sortedItems().filter { !$0.isBought }, id: \.id) { item in
                             groceryRow(item)
                         }

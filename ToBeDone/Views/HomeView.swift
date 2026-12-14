@@ -13,6 +13,8 @@ import StoreKit
 struct HomeView: View {
     @AppStorage("userName") private var userName: String = ""
     @AppStorage("selectedCurrency") private var selectedCurrency: String = "USD"
+    /// The name you gave Grocery in Settings
+    @AppStorage(GroceryName.key) private var groceryName: String = GroceryName.defaultName
     @State private var showSettings = false
     @State private var destination: HomeDestination?
     @Environment(\.modelContext) private var modelContext
@@ -58,7 +60,7 @@ struct HomeView: View {
                 Section {
                     HomeRow(title: Text("Shopping"), icon: "cart.fill", color: .red,
                             detail: shoppingText) { ShoppingTasksView() }
-                    HomeRow(title: Text("Grocery"), icon: "basket.fill", color: .yellow,
+                    HomeRow(title: Text(GroceryName.display(groceryName)), icon: "basket.fill", color: .yellow,
                             detail: "\(groceryItems.filter { !$0.isBought }.count)") { GroceryTasksView() }
                 } header: {
                     Text("DO")
