@@ -408,8 +408,8 @@ struct EditActivitySheet: View {
         _name = State(initialValue: item.name)
         _details = State(initialValue: item.details)
         _date = State(initialValue: item.date)
-        // Snapped to 5 minutes, like the wheel
-        _duration = State(initialValue: min(480, max(0, (item.durationMinutes + 2) / 5 * 5)))
+        // The closest value on the wheel
+        _duration = State(initialValue: DurationChoice.nearest(item.durationMinutes))
         _remindBefore = State(initialValue: (item.reminderMinutes ?? 0) > 0)
         _remindMinutes = State(initialValue: item.reminderMinutes ?? 30)
     }

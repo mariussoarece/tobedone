@@ -38,8 +38,19 @@ struct WheelPickerRow: View {
     }
 }
 
-/// Activity length: 0 to 8 hours in 5-minute steps
+/// Activity length: up to 2 hours in 5-minute steps ("45 min"), then every
+/// 30 minutes up to 8 hours ("2 h", "2 h 30 min", "3 h" …)
 enum DurationChoice {
-    static let values = Array(stride(from: 0, through: 480, by: 5))
-    static func text(_ minutes: Int) -> String { "\(minutes) min" }
+    static let values = Array(stride(from: 0, to: 120, by: 5)) + Array(stride(from: 120, through: 480, by: 30))
+
+    static func text(_ minutes: Int) -> String {
+        guard minutes >= 120 else { return "\(minutes) min" }
+        let h = minutes / 60, m = minutes % 60
+        return m == 0 ? "\(h) h" : "\(h) h \(m) min"
+    }
+
+    /// The closest value on the wheel (for activities saved before the wheel)
+    static func nearest(_ minutes: Int) -> Int {
+        values.min(by: { abs($0 - minutes) < abs($1 - minutes) }) ?? 60
+    }
 }
