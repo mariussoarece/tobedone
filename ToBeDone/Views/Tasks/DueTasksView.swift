@@ -11,7 +11,7 @@ struct DueTasksView: View {
     @Environment(\.modelContext) private var modelContext
 
     @State private var newTaskTitle: String = ""
-    @State private var dueDate: Date = Date()
+    @State private var dueDate: Date = Date().roundedUpToFiveMinutes
     @State private var selectedPriority: TaskPriority = .medium
     @State private var remindBefore = false
     @State private var remindMinutes = 30
@@ -193,7 +193,7 @@ struct DueTasksView: View {
 
         // Reset UI
         newTaskTitle = ""
-        dueDate = Date()
+        dueDate = Date().roundedUpToFiveMinutes
         selectedPriority = .medium
         remindBefore = false
         remindMinutes = 30

@@ -18,6 +18,9 @@ struct LifeOrderingApp: App {
     @State private var homeID = UUID()
 
     init() {
+        // Every time picker in the app offers minutes in steps of 5 (:00, :05, :10…)
+        UIDatePicker.appearance().minuteInterval = 5
+
         // No permission pop-up while the screenshot test runs
         if !DemoData.isEnabled {
             NotificationManager.shared.requestPermission()

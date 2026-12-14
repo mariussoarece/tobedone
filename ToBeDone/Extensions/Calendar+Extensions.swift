@@ -41,3 +41,13 @@ extension Calendar {
             return self.date(from: comps)!
         }
 }
+
+// MARK: - 5-minute steps
+extension Date {
+    /// The next whole 5 minutes (17:42 → 17:45; 17:45 stays), seconds removed.
+    /// Used as the starting time, since time pickers only offer 5-minute steps.
+    var roundedUpToFiveMinutes: Date {
+        let step: TimeInterval = 5 * 60
+        return Date(timeIntervalSinceReferenceDate: (timeIntervalSinceReferenceDate / step).rounded(.up) * step)
+    }
+}

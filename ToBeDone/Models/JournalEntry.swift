@@ -39,13 +39,10 @@ enum JournalMood: String, CaseIterable, Identifiable, Codable {
     /// From green (Awesome) to red (Worse)
     var color: Color {
         switch self {
-        case .awesome: return .green
-        case .excellent: return .mint
-        case .good: return .teal
-        case .notBad: return .blue
-        case .couldBeBetter: return .yellow
-        case .bad: return .orange
-        case .worse: return .red
+        case .awesome, .excellent: return .green
+        case .good, .notBad: return .yellow
+        case .couldBeBetter: return .orange
+        case .bad, .worse: return .red
         }
     }
 }
