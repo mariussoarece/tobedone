@@ -121,7 +121,7 @@ struct HomeView: View {
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(.secondary)
                 HStack(spacing: 6) {
-                    Text("Hi, \(userName.isEmpty ? "Friend" : userName)")
+                    Text("Hi, \(userName.trimmingCharacters(in: .whitespaces).isEmpty ? "Friend" : userName.trimmingCharacters(in: .whitespaces))")
                         .font(.largeTitle.bold())
                     Image(systemName: "heart.fill")
                         .font(.title2)

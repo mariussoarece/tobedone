@@ -13,6 +13,8 @@ struct SettingsView: View {
     @AppStorage("selectedTheme") private var selectedTheme: String = "Default"
     @AppStorage("selectedCurrency") private var selectedCurrency: String = "USD"
     @AppStorage(GroceryName.key) private var groceryName: String = GroceryName.defaultName
+    /// The name in "Hi, …" on Home (set at the start, can be changed here)
+    @AppStorage("userName") private var userName: String = ""
     @AppStorage(ReminderScheduler.hourKey) private var reminderHour: Int = ReminderScheduler.defaultHour
     @AppStorage(ReminderScheduler.minuteKey) private var reminderMinute: Int = ReminderScheduler.defaultMinute
     @AppStorage(ReminderScheduler.summaryEnabledKey) private var dailySummaryEnabled = true
@@ -50,6 +52,18 @@ struct SettingsView: View {
                         }
                         .pickerStyle(SegmentedPickerStyle())
                     }
+                    // Your name, shown as "Hi, Marius" on Home
+                    Section {
+                        TextField("Your name", text: $userName)
+                            .textInputAutocapitalization(.words)
+                            .autocorrectionDisabled()
+                            .submitLabel(.done)
+                    } header: {
+                        Text("Your name")
+                    } footer: {
+                        Text("Shown on Home as \"Hi, \(userName.trimmingCharacters(in: .whitespaces).isEmpty ? "Friend" : userName.trimmingCharacters(in: .whitespaces))\". Leave it empty to see \"Hi, Friend\".")
+                    }
+
                     // Rename Grocery (e.g. "Market", "Pharmacy", "Cumpărături")
                     Section {
                         TextField(GroceryName.defaultName, text: $groceryName)
