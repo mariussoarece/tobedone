@@ -13,7 +13,8 @@ struct AddActivitySheet: View {
 
     @State private var name: String = ""
     @State private var details: String = ""
-    @State private var duration: Double = 60
+    @State private var duration: Int = 60          // minutes, in steps of 5
+    @State private var showDurationWheel = false
     @State private var date: Date
     /// Only one kind of repeat at a time (Never, Daily, Weekly, Every 2 weeks, Monthly, Yearly)
     @State private var repeatKind: RepeatKind = .never
@@ -72,37 +73,21 @@ struct AddActivitySheet: View {
                         withAnimation { showCountWheel = kind != .never }
                     }
                     if repeatKind != .never {
-                        // Tap to open or close the scroll wheel
-                        Button {
-                            withAnimation { showCountWheel.toggle() }
-                        } label: {
-                            HStack {
-                                Text("For").foregroundStyle(.primary)
-                                Spacer()
-                                Text(repeatKind.countText(repeatCount))
-                                    .foregroundStyle(showCountWheel ? Color.accentColor : Color.secondary)
-                            }
-                        }
-                        if showCountWheel {
-                            Picker("For", selection: $repeatCount) {
-                                ForEach(1...repeatKind.maxCount, id: \.self) { n in
-                                    Text(repeatKind.countText(n)).tag(n)
-                                }
-                            }
-                            .pickerStyle(.wheel)
-                            .labelsHidden()
-                            .frame(maxWidth: .infinity)
-                        }
+                        // "For" in black, the number in grey; tap for the scroll wheel
+                        WheelPickerRow(title: "For", selection: $repeatCount,
+                                       values: Array(1...repeatKind.maxCount),
+                                       text: { repeatKind.countText($0) },
+                                       isOpen: $showCountWheel)
                     }
                 }
                 Section("Activity") {
                     TextField("Name", text: $name)
                     TextField("Description", text: $details, axis: .vertical).lineLimit(1...3)
-                    HStack {
-                        Text("Duration")
-                        Spacer()
-                        Stepper(value: $duration, in: 0...480, step: 5) { Text("\(Int(duration)) min") }
-                    }
+                    // Same scroll wheel, in 5-minute steps
+                    WheelPickerRow(title: "Duration", selection: $duration,
+                                   values: DurationChoice.values,
+                                   text: DurationChoice.text,
+                                   isOpen: $showDurationWheel)
                 }
                 Section {
                     // Optional early reminder: "… is starting in 2 days and 30 min"
@@ -134,7 +119,7 @@ struct AddActivitySheet: View {
                                 date: next,
                                 name: trimmed,
                                 details: details,
-                                durationMinutes: Int(duration),
+                                durationMinutes: duration,
                                 seriesId: sid,
                                 repeatsWeekly: repeatWeekly,
                                 repeatWeeks: repeatWeekly ? count : 0

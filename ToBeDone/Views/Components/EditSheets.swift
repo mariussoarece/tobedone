@@ -394,7 +394,8 @@ struct EditActivitySheet: View {
     @State private var name: String
     @State private var details: String
     @State private var date: Date
-    @State private var duration: Double
+    @State private var duration: Int
+    @State private var showDurationWheel = false
     @State private var remindBefore: Bool
     @State private var remindMinutes: Int
     @State private var askScope = false
@@ -407,7 +408,8 @@ struct EditActivitySheet: View {
         _name = State(initialValue: item.name)
         _details = State(initialValue: item.details)
         _date = State(initialValue: item.date)
-        _duration = State(initialValue: Double(item.durationMinutes))
+        // Snapped to 5 minutes, like the wheel
+        _duration = State(initialValue: min(480, max(0, (item.durationMinutes + 2) / 5 * 5)))
         _remindBefore = State(initialValue: (item.reminderMinutes ?? 0) > 0)
         _remindMinutes = State(initialValue: item.reminderMinutes ?? 30)
     }
@@ -427,7 +429,10 @@ struct EditActivitySheet: View {
                     TextField("Name", text: $name)
                     TextField("Description", text: $details, axis: .vertical).lineLimit(1...3)
                     DatePicker("Date", selection: $date, displayedComponents: [.date, .hourAndMinute])
-                    Stepper(value: $duration, in: 0...480, step: 5) { Text("Duration: \(Int(duration)) min") }
+                    WheelPickerRow(title: "Duration", selection: $duration,
+                                   values: DurationChoice.values,
+                                   text: DurationChoice.text,
+                                   isOpen: $showDurationWheel)
                 }
                 Section {
                     ReminderBeforeRows(isOn: $remindBefore, minutesBefore: $remindMinutes, start: date)
@@ -489,7 +494,7 @@ struct EditActivitySheet: View {
             a.date = cal.date(bySettingHour: time.hour ?? 0, minute: time.minute ?? 0, second: 0, of: movedDay) ?? a.date
             a.name = trimmed(name)
             a.details = details
-            a.durationMinutes = Int(duration)
+            a.durationMinutes = duration
             a.reminderMinutes = remindBefore && remindMinutes > 0 ? remindMinutes : nil
             changedDays.insert(cal.startOfDay(for: a.date))
         }
