@@ -78,7 +78,9 @@ struct GroceryTasksView: View {
 
             }
         }
-        .firstTimeTip("grocery", title: "💡 Tip", message: "Never go grocery shopping when you're hungry – you'll buy more than you need.")
+        .firstTimeTip("grocery", title: "💡 Tip", message: "Never go grocery shopping when you're hungry – you'll buy more than you need.",
+                      // Only for the grocery list: not once it has been renamed in Settings
+                      enabled: name == GroceryName.defaultName)
     }
 
     @ViewBuilder
