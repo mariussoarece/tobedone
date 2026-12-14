@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n="t">ToBeDone – Plan, do and grow every day</title>
-<meta name="description" content="ToBeDone brings your to-dos, shopping and grocery lists, monthly expenses, projects, daily routine, confidence tracking and a focus test together in one simple iPhone app.">
+<meta name="description" content="ToBeDone brings your to-dos, shopping and grocery lists, monthly expenses, projects, daily routine, confidence tracking and a focus test together in one simple app for iPhone, iPad and Android.">
 <link rel="icon" href="images/icon.png">
 <style>
   :root {
@@ -30,7 +30,10 @@
   [hidden] { display: none !important; }
   h1 { word-break: auto-phrase; font-size: clamp(36px, 5vw, 54px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 16px; }
   .lead { font-size: 19px; color: var(--sub); margin: 0 0 28px; max-width: 520px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
   .cta { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 14px 26px; border-radius: 14px; }
+  .cta.play { background: #1C1C1E; }
+  @media (prefers-color-scheme: dark) { .cta.play { background: #F2F2F7; color: #000; } }
   .note { font-size: 14px; color: var(--sub); margin-top: 12px; }
   .hand { width: 150px; margin-top: 28px; display: block; }
 
@@ -59,7 +62,7 @@
   .feat h3 { margin: 0 0 6px; font-size: 13px; letter-spacing: 0.08em; color: var(--sub); }
   .feat ul { margin: 0; padding-inline-start: 18px; }
   .feat li { margin: 6px 0; }
-  .band { background: var(--card); border-radius: 22px; padding: 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .band { background: var(--card); border-radius: 22px; padding: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .band h3 { margin: 0 0 6px; font-size: 18px; }
   .band p { margin: 0; color: var(--sub); }
   footer { padding: 40px 0 56px; color: var(--sub); font-size: 14px; display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; align-items: center; }
@@ -86,8 +89,11 @@
       <h1 data-i18n="h1">Plan it. Do it.<br>Grow from it.</h1>
       <p class="lead" data-i18n="lead">Organise your whole day in one place: to-dos, shopping, monthly expenses, projects, your daily routine and grocery lists – so you can surprise your loved ones with the groceries already done. Each evening, ToBeDone reminds you of what's still unfinished.</p>
       <!-- Country-neutral App Store link: opens the visitor's own App Store -->
-      <a class="cta" href="https://apps.apple.com/app/id6744533316" target="_blank" rel="noopener" data-i18n="cta">Get it on the App Store</a>
-      <p class="note" data-i18n="note">For iPhone and iPad. No account, no ads, no tracking.</p>
+      <div class="ctas">
+        <a class="cta" href="https://apps.apple.com/app/id6744533316" target="_blank" rel="noopener" data-i18n="cta">Get it on the App Store</a>
+        <a class="cta play" href="https://play.google.com/store/apps/details?id=ro.vishrama.tobedone" target="_blank" rel="noopener" data-i18n="cta2">Get it on Google Play</a>
+      </div>
+      <p class="note" data-i18n="note">For iPhone, iPad and Android. No account, no ads, no tracking.</p>
       <p class="applang" data-i18n="appLang" hidden>The app itself is in English.</p>
       <img class="hand" src="images/small_steps_big_changes.png" alt="Small steps, big changes (handwritten)">
     </div>
@@ -103,18 +109,19 @@
       <div class="ph-h">PLAN</div>
       <div class="ph-card">
         <div class="ph-row"><em style="background:#0A84FF"></em><span>To Do</span><small>3</small></div>
-        <div class="ph-row"><em style="background:#FF9F0A"></em><span>Monthly Expenses</span><small>1,240</small></div>
+        <div class="ph-row"><em style="background:#FF9F0A"></em><span>Monthly</span><small>(3) 1,240</small></div>
         <div class="ph-row"><em style="background:#30D158"></em><span>Projects</span><small>2</small></div>
       </div>
       <div class="ph-h">DO</div>
       <div class="ph-card">
-        <div class="ph-row"><em style="background:#FF453A"></em><span>Shopping</span><small>5</small></div>
+        <div class="ph-row"><em style="background:#FF453A"></em><span>Shopping</span><small>(5) 320</small></div>
         <div class="ph-row"><em style="background:#FFD60A"></em><span>Grocery</span><small>8</small></div>
       </div>
       <div class="ph-h">GROW</div>
       <div class="ph-card">
-        <div class="ph-row"><em style="background:#5E5CE6"></em><span>Daily Routine</span><small>2 left</small></div>
-        <div class="ph-row"><em style="background:#FF375F"></em><span>Confidence</span><small>7.4</small></div>
+        <div class="ph-row"><em style="background:#5E5CE6"></em><span>Daily Routine</span><small>2</small></div>
+        <div class="ph-row"><em style="background:#FF375F"></em><span>Confidence</span><small>7</small></div>
+        <div class="ph-row"><em style="background:#FF9F0A"></em><span>Journalling</span><small>&#128578;</small></div>
         <div class="ph-row"><em style="background:#0A84FF"></em><span>Focus Test</span><small>Best 1:23s</small></div>
       </div>
     </div>
@@ -128,22 +135,23 @@
         <h3>PLAN</h3>
         <ul>
           <li data-i18n="p1"><b>To Do</b>: due date, time, priority and a reminder</li>
-          <li data-i18n="p2"><b>Monthly Expenses</b>: recurring payments with a running total in your local currency</li>
-          <li data-i18n="p3"><b>Projects</b>: tasks with subtasks you complete</li>
+          <li data-i18n="p2"><b>Monthly</b>: recurring payments with a running total in your local currency</li>
+          <li data-i18n="p3"><b>Projects</b>: tasks with subtasks, start and end dates</li>
         </ul>
       </div>
       <div class="feat">
         <h3>DO</h3>
         <ul>
           <li data-i18n="d1"><b>Shopping</b>: product lists with prices and the total still to buy</li>
-          <li data-i18n="d2"><b>Grocery</b>: never forget what to buy</li>
+          <li data-i18n="d2"><b>Grocery</b>: never forget what to buy – and give it your own name</li>
         </ul>
       </div>
       <div class="feat">
         <h3>GROW</h3>
         <ul>
-          <li data-i18n="g1"><b>Daily Routine</b>: a monthly calendar and a weekly timeline</li>
-          <li data-i18n="g2"><b>Confidence</b>: check-ins with your 30-day trend</li>
+          <li data-i18n="g1"><b>Daily Routine</b>: a calendar and a weekly timeline; repeat daily, weekly, every 2 weeks, monthly or yearly</li>
+          <li data-i18n="g2"><b>Confidence</b>: a daily level from the tasks you complete and your own check-ins, with your full history</li>
+          <li data-i18n="g4"><b>Journalling</b>: write about your day, choose your mood, search and export</li>
           <li data-i18n="g3"><b>Focus Test</b>: train your attention span</li>
         </ul>
       </div>
@@ -162,14 +170,18 @@
       </div>
       <div>
         <h3 data-i18n="b3t">Private by design</h3>
-        <p data-i18n="b3p">Your data stays on your iPhone, backed up automatically. No account, no ads, no stress.</p>
+        <p data-i18n="b3p">Your data stays on your phone, backed up automatically. No account, no ads, no stress.</p>
+      </div>
+      <div>
+        <h3 data-i18n="b4t">Today on your Home Screen</h3>
+        <p data-i18n="b4p">The widget shows what's next today, so you see your plan at a glance.</p>
       </div>
     </div>
   </section>
 
   <footer>
     <img src="images/you_got_this.png" alt="You got this! (handwritten)">
-    <span>© 2026 Marius Soarece · <a href="https://apps.apple.com/app/id6744533316" target="_blank" rel="noopener">App Store</a> · <a href="index.html" data-i18n="support">Support</a> · <a href="privacy.html" data-i18n="privacy">Privacy Policy</a></span>
+    <span>© 2026 Marius Soarece · <a href="https://apps.apple.com/app/id6744533316" target="_blank" rel="noopener">App Store</a> · <a href="https://play.google.com/store/apps/details?id=ro.vishrama.tobedone" target="_blank" rel="noopener">Google Play</a> · <a href="index.html" data-i18n="support">Support</a> · <a href="privacy.html" data-i18n="privacy">Privacy Policy</a></span>
   </footer>
 
 </div>
